@@ -348,9 +348,8 @@ export default function ContestLeaderboardPage({
         <div>
                                   <h1 className="mb-5 text-4xl font-black tracking-tight text-[var(--text)] md:text-5xl">
             {contest.name}{" "}
-            <span className="align-middle text-base font-black text-[var(--muted)] md:text-lg">
-              ({contest.durationWeeks} week
-              {contest.durationWeeks === 1 ? "" : "s"})
+            <span className="align-middle text-base font-black tracking-normal text-[var(--muted)] md:text-lg">
+              {`(${contest.durationWeeks} week${contest.durationWeeks === 1 ? "" : "s"})`}
             </span>
           </h1>
           <div className="flex flex-wrap items-center gap-2">
