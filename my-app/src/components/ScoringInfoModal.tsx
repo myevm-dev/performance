@@ -75,9 +75,9 @@ export default function ScoringInfoModal({
 
               <div className="hint">
                 BADA, Reviews, and Rewards are weighted 57% / 31% / 12% of the total score.
-                BADA is scaled against a 140% target. A server at 140% BADA earns the full BADA
-                portion of the score. A server above 140% can earn extra BADA points, while a
-                server below 140% earns a proportional amount.
+                BADA has no cap: every 1% of BADA is worth about 4 points (570 ÷ 140). 140% BADA
+                earns 570 points, 150% earns about 611, and 160% earns about 651, so a higher BADA
+                always means a higher score.
               </div>
 
               <div className="hint" style={{ marginTop: "10px" }}>
