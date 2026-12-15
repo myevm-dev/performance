@@ -5,6 +5,7 @@
 
 import { useEffect, useMemo, useState } from "react"
 import { stores as localStores } from "../data/stores"
+import { FALLBACK_STORE_LOGO, storeLogoUrl } from "../lib/storeLogo"
 import {
   getPreseasonPhase,
   hydratePreseasonMatchupScores,
@@ -46,10 +47,7 @@ function storeName(storeNumber: string, fallback?: string | null) {
   )
 }
 
-function storeLogo(storeNumber: string) {
-  const name = localStores.find((s) => normalize(s.storeNumber) === normalize(storeNumber))?.name
-  return `https://www.daytadna.com/storelogos/${encodeURIComponent(name ?? "Fallback")}.png`
-}
+const storeLogo = (storeNumber: string) => storeLogoUrl(storeNumber)
 
 const PHASE_LABEL: Record<PreseasonPhase, string> = {
   live: "Live",
@@ -254,7 +252,7 @@ export default function LeagueMatchup({ storeNumber }: { storeNumber: string }) 
             src={storeLogo(viewed)}
             alt=""
             onError={(e) => {
-              e.currentTarget.src = "https://www.daytadna.com/storelogos/Fallback.png"
+              e.currentTarget.src = FALLBACK_STORE_LOGO
             }}
           />
           <div className="lmStatusTitle">Bye week</div>
@@ -306,7 +304,7 @@ function TeamBlock({ side, mark, won, lost }: { side: Side; mark: string; won: b
         src={storeLogo(side.storeNumber)}
         alt=""
         onError={(e) => {
-          e.currentTarget.src = "https://www.daytadna.com/storelogos/Fallback.png"
+          e.currentTarget.src = FALLBACK_STORE_LOGO
         }}
       />
       <div className="lmTeamName">{side.name}</div>

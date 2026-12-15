@@ -8,6 +8,7 @@ import ServerClicksModal from "./components/ServerClicksModal"
 import { collection, getDocs, query, where, orderBy, limit } from "firebase/firestore"
 import { db } from "./lib/firebase"
 import { stores as localStores } from "./data/stores"
+import { FALLBACK_STORE_LOGO, storeLogoUrl } from "./lib/storeLogo"
 import ServerProfilePage from "./pages/ServerProfilePage"
 import { Navigate, Routes, Route, useNavigate, useParams } from "react-router-dom"
 import { QRCodeSVG } from "qrcode.react"
@@ -868,7 +869,7 @@ function LeaderboardApp({
     }}
     onError={(event) => {
       event.currentTarget.src =
-        "https://www.daytadna.com/storelogos/Fallback.png"
+        FALLBACK_STORE_LOGO
     }}
   />
 
@@ -1229,16 +1230,7 @@ function LeaderboardApp({
   )
 }
 
-function getStoreLogoUrl(storeNumber: string) {
-  const store = localStores.find(
-    (store) => String(store.storeNumber) === String(storeNumber)
-  )
-
-  const storeName = store?.name ?? "Fallback"
-  const encodedName = encodeURIComponent(storeName)
-
-  return `https://www.daytadna.com/storelogos/${encodedName}.png`
-}
+const getStoreLogoUrl = (storeNumber: string) => storeLogoUrl(storeNumber)
 
 function BulletinBoardRoute({
   theme,
